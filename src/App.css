@@ -1,0 +1,847 @@
+/* =========================================
+   PÁGINA E FUNDO
+   ========================================= */
+
+.christmas-page {
+  min-height: 100vh;
+  padding: 64px 24px 30px;
+
+  background-color: #382346;
+  background-image:
+    radial-gradient(
+      circle at 1px 1px,
+      rgba(255, 244, 225, 0.2) 1.2px,
+      transparent 1.7px
+    ),
+    radial-gradient(
+      circle at 1px 1px,
+      rgba(255, 244, 225, 0.09) 1px,
+      transparent 1.5px
+    ),
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(174, 128, 187, 0.3),
+      transparent 65%
+    );
+
+  background-size:
+    29px 29px,
+    61px 61px,
+    100% 100%;
+
+  background-position:
+    0 0,
+    13px 17px,
+    0 0;
+}
+
+.calendar-wrapper {
+  width: min(100%, 1020px);
+  margin: 0 auto;
+}
+
+/* =========================================
+   CABEÇALHO
+   ========================================= */
+
+.calendar-header {
+  margin-bottom: 38px;
+  text-align: center;
+}
+
+.header-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  margin-bottom: 18px;
+
+  color: #e7c9a1;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.calendar-header h1 {
+  margin: 0;
+
+  color: #fff4df;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+
+  text-shadow: 0 5px 25px rgba(16, 6, 26, 0.15);
+}
+
+.calendar-name {
+  margin: 2px 0 0;
+
+  color: #e8bed5;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(3rem, 7vw, 5.2rem);
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.header-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  margin: 20px 0 14px;
+
+  color: #e7c9a1;
+  font-size: 1.2rem;
+}
+
+.header-divider > span:first-child,
+.header-divider > span:last-child {
+  width: 65px;
+  height: 1px;
+
+  background: rgba(231, 201, 161, 0.45);
+}
+
+.calendar-description {
+  margin: 0;
+
+  color: #e1d0e7;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  letter-spacing: 0.025em;
+}
+
+/* =========================================
+   MOLDURA DO CALENDÁRIO
+   ========================================= */
+
+.calendar-panel {
+  padding: 20px;
+
+  border: 1px solid rgba(255, 242, 221, 0.2);
+  border-radius: 28px;
+
+  background: rgba(255, 245, 229, 0.055);
+
+  box-shadow:
+    0 28px 70px rgba(19, 8, 28, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* =========================================
+   DISTRIBUIÇÃO DAS CAIXAS
+   ========================================= */
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-rows: repeat(7, clamp(105px, 14vw, 148px));
+  gap: 13px;
+
+  grid-template-areas:
+    "day1  day2  day3  day4  day5"
+    "day6  day7  day8  day9  day10"
+    "day11 day11 day12 day13 day13"
+    "day14 day15 day16 day17 day18"
+    "day19 day20 day16 day21 day18"
+    "day22 day20 day23 day24 day24"
+    "day22 day25 day25 day25 day25";
+}
+
+/* =========================================
+   CAIXA BASE
+   ========================================= */
+
+.calendar-day {
+  --card-color: #dfd0e6;
+  --ink: #4b315a;
+  --pattern-color: rgba(255, 247, 228, 0.23);
+  --ribbon-color: #80506e;
+
+  position: relative;
+  isolation: isolate;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 15px;
+
+  color: var(--ink);
+  background-color: var(--card-color);
+
+  font: inherit;
+  text-align: center;
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  box-shadow:
+    0 4px 0 rgba(20, 8, 31, 0.13),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+@media (hover: hover) {
+  .calendar-day:hover {
+    z-index: 1;
+    transform: translateY(-4px) rotate(-1deg);
+
+    box-shadow:
+      0 12px 20px rgba(20, 8, 31, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+}
+
+.calendar-day:active {
+  transform: scale(0.98);
+}
+
+.calendar-day:focus-visible {
+  z-index: 2;
+  outline: 3px solid #fff1d9;
+  outline-offset: 4px;
+}
+
+.calendar-day__number {
+  position: relative;
+  z-index: 2;
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(3.1rem, 6.5vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.055em;
+}
+
+.calendar-day__sparkle {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+
+  color: var(--ink);
+  font-size: 1rem;
+  opacity: 0.45;
+}
+
+.calendar-day__message {
+  position: relative;
+  z-index: 2;
+
+  margin-top: 5px;
+  padding: 0 10px;
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1rem, 2.4vw, 1.6rem);
+  font-style: italic;
+  text-align: center;
+}
+
+/* =========================================
+   CORES DAS CAIXAS
+   ========================================= */
+
+.calendar-day--plum {
+  --card-color: #503457;
+  --ink: #fff0d5;
+  --pattern-color: rgba(245, 219, 233, 0.15);
+}
+
+.calendar-day--cream {
+  --card-color: #f5eacf;
+  --ink: #65446b;
+  --pattern-color: rgba(140, 99, 131, 0.18);
+  --ribbon-color: #ab5b7a;
+}
+
+.calendar-day--rose {
+  --card-color: #dca4b7;
+  --ink: #592e4c;
+  --pattern-color: rgba(255, 241, 219, 0.24);
+  --ribbon-color: #854362;
+}
+
+.calendar-day--lavender {
+  --card-color: #c3b5d7;
+  --ink: #513a67;
+  --pattern-color: rgba(255, 247, 228, 0.3);
+  --ribbon-color: #755285;
+}
+
+.calendar-day--berry {
+  --card-color: #944e70;
+  --ink: #fff0d5;
+  --pattern-color: rgba(255, 241, 219, 0.17);
+  --ribbon-color: #ecd4aa;
+}
+
+/* =========================================
+   PADRÕES DAS CAIXAS
+   ========================================= */
+
+.calendar-day--dots {
+  background-image: radial-gradient(
+    var(--pattern-color) 1.8px,
+    transparent 2px
+  );
+
+  background-size: 15px 15px;
+}
+
+.calendar-day--stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 8px,
+    var(--pattern-color) 8px,
+    var(--pattern-color) 12px
+  );
+}
+
+.calendar-day--stars {
+  background-image:
+    radial-gradient(
+      circle at 20% 24%,
+      var(--pattern-color) 2px,
+      transparent 3px
+    ),
+    radial-gradient(
+      circle at 72% 70%,
+      var(--pattern-color) 1.5px,
+      transparent 2.5px
+    );
+
+  background-size:
+    49px 49px,
+    35px 35px;
+}
+
+/* =========================================
+   PRESENTES: FITAS
+   ========================================= */
+
+.gift-decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gift-ribbon {
+  position: absolute;
+  display: block;
+
+  background: var(--ribbon-color);
+
+  box-shadow:
+    inset 2px 0 0 rgba(255, 255, 255, 0.13),
+    2px 0 7px rgba(42, 18, 42, 0.08);
+}
+
+.gift-ribbon--vertical {
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 11px);
+
+  width: 22px;
+}
+
+.gift-ribbon--horizontal {
+  top: 27%;
+  right: 0;
+  left: 0;
+
+  height: 19px;
+}
+
+/* =========================================
+   PRESENTES: LAÇO
+   ========================================= */
+
+.gift-bow {
+  position: absolute;
+  top: calc(27% + 9px);
+  left: 50%;
+
+  width: 84px;
+  height: 48px;
+
+  transform: translate(-50%, -50%);
+}
+
+.gift-bow__loop {
+  position: absolute;
+  top: 4px;
+
+  width: 42px;
+  height: 31px;
+
+  border: 7px solid var(--ribbon-color);
+
+  background: transparent;
+
+  filter: drop-shadow(0 2px 1px rgba(37, 15, 39, 0.12));
+}
+
+.gift-bow__loop--left {
+  left: 2px;
+
+  border-radius: 65% 65% 20% 65%;
+  transform: rotate(22deg);
+}
+
+.gift-bow__loop--right {
+  right: 2px;
+
+  border-radius: 65% 65% 65% 20%;
+  transform: rotate(-22deg);
+}
+
+.gift-bow__knot {
+  position: absolute;
+  top: 20px;
+  left: 35px;
+
+  width: 15px;
+  height: 15px;
+
+  border-radius: 5px;
+
+  background: var(--ribbon-color);
+
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Etiqueta com o número da prenda */
+
+.calendar-day--gift .calendar-day__number {
+  display: grid;
+  place-items: center;
+
+  width: 65px;
+  height: 65px;
+  margin-top: 42px;
+
+  border: 1px solid rgba(96, 61, 90, 0.16);
+  border-radius: 50%;
+
+  color: #60416a;
+  background: #fff1d9;
+
+  font-size: 2.7rem;
+
+  box-shadow: 0 3px 8px rgba(46, 23, 52, 0.13);
+}
+
+/* Ajuste das etiquetas nas prendas altas */
+
+.calendar-day--gift:is(
+  [style*="day16"],
+  [style*="day20"],
+  [style*="day22"]
+) .calendar-day__number {
+  margin-top: 66px;
+}
+
+/* Dia de Natal */
+
+.calendar-day[style*="day25"] .calendar-day__number {
+  font-size: clamp(4rem, 7vw, 6rem);
+}
+
+/* =========================================
+   RODAPÉ
+   ========================================= */
+
+.calendar-footer {
+  padding: 26px 0 0;
+
+  color: #cfb9d6;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  text-align: center;
+}
+
+/* =========================================
+   MODAL: JANELA E FUNDO
+   ========================================= */
+
+.day-modal {
+  width: min(540px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 40px);
+
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+
+  border: none;
+  border-radius: 28px;
+
+  color: #593c64;
+  background: transparent;
+
+  box-shadow: 0 30px 100px rgba(17, 7, 27, 0.4);
+}
+
+.day-modal::backdrop {
+  background: rgba(25, 12, 35, 0.7);
+  backdrop-filter: blur(7px);
+}
+
+.day-modal[open] {
+  animation: modal-appear 240ms ease-out;
+}
+
+.day-modal__card {
+  position: relative;
+
+  padding: 58px 38px 36px;
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: inherit;
+
+  text-align: center;
+
+  background-color: #fcf4e6;
+  background-image:
+    radial-gradient(
+      circle at 1px 1px,
+      rgba(137, 95, 145, 0.1) 1px,
+      transparent 1.5px
+    ),
+    radial-gradient(
+      ellipse at top,
+      rgba(229, 205, 230, 0.65),
+      transparent 65%
+    );
+
+  background-size:
+    22px 22px,
+    100% 100%;
+}
+
+/* =========================================
+   MODAL: BOTÃO DE FECHAR
+   ========================================= */
+
+.day-modal__close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+  padding: 0;
+
+  appearance: none;
+  border: 1px solid rgba(101, 68, 107, 0.12);
+  border-radius: 50%;
+
+  color: #65446b;
+  background: rgba(255, 255, 255, 0.65);
+
+  cursor: pointer;
+
+  transition:
+    background 180ms ease,
+    transform 180ms ease;
+}
+
+.day-modal__close:hover {
+  background: #ead9e9;
+  transform: rotate(90deg);
+}
+
+.day-modal__close:focus-visible {
+  outline: 2px solid #80506e;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   MODAL: CONTEÚDO
+   ========================================= */
+
+.day-modal__eyebrow {
+  margin: 0 0 26px;
+
+  color: #96728d;
+  font-size: 0.61rem;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+.day-modal__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 104px;
+  height: 116px;
+  margin: 0 auto 25px;
+
+  border: 1px solid rgba(139, 95, 143, 0.19);
+  border-radius: 19px;
+
+  color: #68466f;
+  background: rgba(255, 255, 255, 0.48);
+
+  box-shadow: 0 8px 20px rgba(100, 65, 105, 0.06);
+}
+
+.day-modal__day span {
+  margin-top: 6px;
+
+  font-size: 0.57rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.day-modal__day strong {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 4.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.day-modal__card h2 {
+  margin: 0;
+
+  color: #593b62;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  font-weight: 600;
+  line-height: 1.1;
+
+  overflow-wrap: anywhere;
+}
+
+.day-modal__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  margin: 22px 0;
+
+  color: #ad7b98;
+  font-size: 1.3rem;
+}
+
+.day-modal__divider span {
+  width: 42px;
+  height: 1px;
+
+  background: rgba(173, 123, 152, 0.35);
+}
+
+.day-modal__message {
+  margin: 0;
+
+  color: #796780;
+  font-size: 0.95rem;
+  line-height: 1.9;
+
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.day-modal__signature {
+  margin: 28px 0 0;
+
+  color: #a07594;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.25rem;
+  font-style: italic;
+}
+
+/* =========================================
+   ANIMAÇÃO DO MODAL
+   ========================================= */
+
+@keyframes modal-appear {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================================
+   TABLET
+   ========================================= */
+
+@media (max-width: 760px) {
+  .christmas-page {
+    padding: 42px 16px 24px;
+  }
+
+  .calendar-panel {
+    padding: 12px;
+    border-radius: 21px;
+  }
+
+  .calendar-grid {
+    gap: 10px;
+  }
+
+  .calendar-day__number {
+    font-size: 3.8rem;
+  }
+}
+
+/* =========================================
+   TELEMÓVEL
+   ========================================= */
+
+@media (max-width: 600px) {
+  .calendar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-template-areas: none;
+    grid-auto-rows: 130px;
+    gap: 10px;
+  }
+
+  /*
+   Anula as áreas definidas no style do componente.
+   Os dias ficam por ordem, em duas colunas.
+  */
+
+  .calendar-grid > .calendar-day {
+    grid-area: auto !important;
+  }
+
+  .calendar-grid > .calendar-day:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .calendar-day__number {
+    font-size: 4rem;
+  }
+
+  .calendar-day--gift .calendar-day__number {
+    width: 54px;
+    height: 54px;
+    margin-top: 43px;
+
+    font-size: 2.3rem;
+  }
+
+  .calendar-day--gift:is(
+    [style*="day16"],
+    [style*="day20"],
+    [style*="day22"]
+  ) .calendar-day__number {
+    margin-top: 43px;
+  }
+
+  .calendar-day__message {
+    font-size: 1.35rem;
+  }
+
+  .day-modal__card {
+    padding: 58px 24px 30px;
+  }
+}
+
+/* =========================================
+   TELEMÓVEIS MAIS PEQUENOS
+   ========================================= */
+
+@media (max-width: 480px) {
+  .christmas-page {
+    padding: 34px 12px 22px;
+  }
+
+  .calendar-header {
+    margin-bottom: 26px;
+  }
+
+  .header-eyebrow {
+    gap: 10px;
+    font-size: 0.6rem;
+  }
+
+  .calendar-description {
+    max-width: 250px;
+    margin: 0 auto;
+
+    font-size: 0.78rem;
+  }
+
+  .calendar-panel {
+    padding: 9px;
+    border-radius: 18px;
+  }
+
+  .calendar-grid {
+    gap: 8px;
+  }
+
+  .calendar-day {
+    border-radius: 11px;
+  }
+
+  .calendar-day__sparkle {
+    top: 7px;
+    right: 8px;
+
+    font-size: 0.8rem;
+  }
+
+  .day-modal {
+    border-radius: 22px;
+  }
+}
+
+/* =========================================
+   MOVIMENTO REDUZIDO
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar-day,
+  .day-modal__close {
+    transition: none;
+  }
+
+  .calendar-day:hover,
+  .calendar-day:active,
+  .day-modal__close:hover {
+    transform: none;
+  }
+
+  .day-modal[open] {
+    animation: none;
+  }
+}
