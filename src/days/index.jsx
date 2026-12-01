@@ -1,3 +1,4 @@
+import Day01 from "./Day01";
 import Day02 from "./Day02";
 import Day03 from "./Day03";
 import Day04 from "./Day04";
@@ -12,7 +13,7 @@ import Day12 from "./Day12";
 import Day13 from "./Day13";
 
 export const days = {
-  1: { title: "Vídeo meu a explicar tudo" },
+  1: { title: "Contrato", Content: Day01 },
   2: { title: "25 dias e 25 razões para te amar", Content: Day02 },
   3: { title: "Um poema", Content: Day03 },
   4: { title: "Wallpaper com a nossa frase", Content: Day04 },

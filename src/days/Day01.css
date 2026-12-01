@@ -1,0 +1,259 @@
+.day01 {
+  width: 100%;
+}
+
+.day01__paper {
+  position: relative;
+
+  padding: 22px 18px 26px;
+
+  color: #3a2f2a;
+  background: #fffaf0;
+
+  border: 3px double #b89b6a;
+  border-radius: 6px;
+
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+.day01__header {
+  text-align: center;
+}
+
+.day01__eyebrow {
+  margin: 0 0 6px;
+
+  color: #8a7350;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.day01__title {
+  margin: 0 0 10px;
+
+  font-size: 1.5rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.day01__subtitle {
+  margin: 0 0 18px;
+
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.day01__clauses {
+  display: grid;
+  gap: 12px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.day01__clause {
+  padding: 10px 12px;
+
+  background: rgba(184, 155, 106, 0.1);
+  border-left: 3px solid #b89b6a;
+}
+
+.day01__label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+
+  cursor: pointer;
+}
+
+.day01__checkbox {
+  flex: 0 0 auto;
+
+  width: 20px;
+  height: 20px;
+  margin-top: 3px;
+
+  accent-color: #c0476f;
+}
+
+.day01__clause-body {
+  display: grid;
+  gap: 3px;
+}
+
+.day01__clause-title {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.day01__clause-text {
+  font-size: 0.95rem;
+  line-height: 1.5;
+  text-align: justify;
+}
+
+.day01__fine-print {
+  margin: 18px 0;
+
+  color: #6a5c50;
+  font-size: 0.8rem;
+  font-style: italic;
+  line-height: 1.5;
+  text-align: justify;
+}
+
+.day01__signature-area {
+  position: relative;
+}
+
+.day01__signature-label {
+  margin: 0 0 6px;
+
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.day01__canvas {
+  display: block;
+
+  width: 100%;
+  height: auto;
+  aspect-ratio: 600 / 180;
+
+  background: #fff;
+  border: 1.5px dashed #b89b6a;
+  border-radius: 4px;
+
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.day01__actions {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+
+  margin-top: 12px;
+}
+
+.day01__button {
+  padding: 10px 18px;
+
+  color: #fff;
+  background: #c0476f;
+
+  border: 0;
+  border-radius: 999px;
+
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.day01__button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.day01__button--ghost {
+  color: #6a5c50;
+  background: transparent;
+
+  border: 1.5px solid #b89b6a;
+}
+
+.day01__hint {
+  margin: 10px 0 0;
+
+  color: #8a7350;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.day01__signed {
+  position: relative;
+
+  padding: 8px 0 4px;
+}
+
+.day01__signature-image {
+  display: block;
+
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+}
+
+.day01__date {
+  margin: 4px 0 0;
+
+  color: #6a5c50;
+  font-size: 0.9rem;
+}
+
+.day01__stamp {
+  position: absolute;
+  right: 4px;
+  bottom: -6px;
+
+  display: grid;
+  place-items: center;
+
+  padding: 8px 16px;
+
+  color: #c0476f;
+
+  border: 4px double #c0476f;
+  border-radius: 8px;
+
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  line-height: 1;
+
+  opacity: 0;
+  transform: rotate(-12deg) scale(2);
+
+  animation: day01-stamp 0.5s 0.2s ease-out forwards;
+}
+
+.day01__stamp small {
+  margin-top: 4px;
+
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.day01__thanks {
+  margin: 22px 0 0;
+
+  font-size: 1.05rem;
+  font-style: italic;
+  text-align: center;
+}
+
+@keyframes day01-stamp {
+  to {
+    opacity: 0.9;
+    transform: rotate(-12deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day01__stamp {
+    opacity: 0.9;
+    transform: rotate(-12deg) scale(1);
+    animation: none;
+  }
+}
