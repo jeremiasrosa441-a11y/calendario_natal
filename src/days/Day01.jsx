@@ -3,7 +3,7 @@ import "./Day01.css";
 
 const STORAGE_KEY = "natal-contract-day01";
 
-const PARTY_ONE = "O TEU NOME AQUI";
+const PARTY_ONE = "Jeremias";
 const PARTY_TWO = "Sónia";
 
 const clauses = [
