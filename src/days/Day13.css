@@ -1,0 +1,138 @@
+.day13 {
+  --cover-width: 108px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+
+  width: 100%;
+  overflow: hidden;
+}
+
+.day13__intro {
+  margin: 0;
+
+  color: #7a5568;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.day13__bouquet {
+  position: relative;
+
+  flex: 0 0 auto;
+
+  width: 380px;
+  height: 400px;
+
+  transform-origin: top center;
+}
+
+.day13__layer {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+}
+
+.day13__layer--back {
+  z-index: 1;
+}
+
+.day13__layer--front {
+  z-index: 20;
+}
+
+.day13__book {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+
+  z-index: var(--z);
+
+  display: grid;
+  place-items: center;
+
+  width: var(--cover-width);
+  aspect-ratio: 2 / 3;
+  margin-left: calc(var(--cover-width) / -2);
+  padding: 8px;
+  overflow: hidden;
+
+  border-radius: 6px 10px 10px 6px;
+
+  color: #fff7fb;
+  background: linear-gradient(160deg, #b06a8d, #6d3a64);
+
+  box-shadow: 0 8px 18px rgba(40, 20, 50, 0.35);
+
+  text-decoration: none;
+  transform-origin: 50% 100%;
+  transform: rotate(var(--angle));
+
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.day13__book:hover,
+.day13__book:focus-visible {
+  z-index: 15;
+
+  transform: rotate(var(--angle)) translateY(-16px);
+
+  box-shadow: 0 14px 26px rgba(40, 20, 50, 0.45);
+}
+
+.day13__book:focus-visible {
+  outline: 3px solid #fff7fb;
+  outline-offset: 2px;
+}
+
+.day13__book-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.day13__book-cover {
+  position: absolute;
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+/* Ecrãs pequenos: reduz o ramo inteiro */
+
+@media (max-width: 460px) {
+  .day13__bouquet {
+    transform: scale(0.85);
+    margin-bottom: -60px;
+  }
+}
+
+@media (max-width: 400px) {
+  .day13__bouquet {
+    transform: scale(0.76);
+    margin-bottom: -96px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day13__book {
+    transition: none;
+  }
+
+  .day13__book:hover,
+  .day13__book:focus-visible {
+    transform: rotate(var(--angle));
+  }
+}

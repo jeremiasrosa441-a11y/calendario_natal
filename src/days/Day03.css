@@ -1,0 +1,81 @@
+.day03 {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 4px 0 8px;
+
+  text-align: left;
+}
+
+.day03__title {
+  margin: 0 0 26px;
+
+  color: #96728d;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+
+.day03__poem {
+  display: grid;
+  gap: 24px;
+}
+
+.day03__stanza {
+  display: grid;
+  gap: 4px;
+
+  margin: 0;
+  padding-left: 16px;
+
+  border-left: 2px solid rgba(173, 123, 152, 0.3);
+}
+
+.day03__line {
+  display: block;
+
+  color: #593b62;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.15rem, 3.8vw, 1.4rem);
+  font-style: italic;
+  line-height: 1.5;
+  text-align: left;
+
+  opacity: 0;
+  animation: day03-line 700ms ease-out forwards;
+  animation-delay: var(--delay);
+}
+
+.day03__signature {
+  margin: 30px 0 0;
+
+  color: #a07594;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  text-align: right;
+
+  opacity: 0;
+  animation: day03-line 700ms ease-out forwards;
+  animation-delay: var(--delay);
+}
+
+@keyframes day03-line {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day03__line,
+  .day03__signature {
+    opacity: 1;
+    animation: none;
+  }
+}

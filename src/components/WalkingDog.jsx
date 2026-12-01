@@ -10,7 +10,6 @@ function PixelDog() {
       shapeRendering="crispEdges"
       aria-hidden="true"
     >
-      {/* Sombra */}
       <ellipse
         cx="48"
         cy="44"
@@ -20,7 +19,6 @@ function PixelDog() {
         opacity="0.18"
       />
 
-      {/* Patas de trás */}
       <g className="pixel-dog__legs-back" fill="#68391f">
         <rect x="24" y="31" width="6" height="11" />
         <rect x="23" y="40" width="9" height="3" />
@@ -30,35 +28,29 @@ function PixelDog() {
       </g>
 
       <g className="pixel-dog__body">
-        {/* Cauda */}
         <g className="pixel-dog__tail" fill="#9d572b">
           <rect x="8" y="23" width="11" height="5" />
           <rect x="5" y="17" width="5" height="9" />
           <rect x="3" y="13" width="4" height="6" />
         </g>
 
-        {/* Corpo comprido */}
         <rect x="17" y="22" width="54" height="14" fill="#a96030" />
         <rect x="22" y="19" width="42" height="20" fill="#a96030" />
         <rect x="24" y="20" width="36" height="4" fill="#c17a40" />
         <rect x="23" y="34" width="41" height="5" fill="#874522" />
 
-        {/* Pescoço e cabeça */}
         <rect x="64" y="13" width="13" height="22" fill="#a96030" />
         <rect x="68" y="8" width="17" height="19" fill="#b96c35" />
         <rect x="72" y="6" width="10" height="4" fill="#b96c35" />
 
-        {/* Focinho */}
         <rect x="80" y="16" width="12" height="9" fill="#c17a40" />
         <rect x="89" y="15" width="5" height="6" fill="#30202a" />
 
-        {/* Olho aberto */}
         <g className="pixel-dog__eye-open">
           <rect x="79" y="11" width="3" height="4" fill="#251a22" />
           <rect x="80" y="11" width="1" height="1" fill="#fff4df" />
         </g>
 
-        {/* Olho fechado */}
         <path
           className="pixel-dog__eye-closed"
           d="M78 13H80V14H82V13H84"
@@ -67,7 +59,6 @@ function PixelDog() {
           strokeWidth="1.5"
         />
 
-        {/* Boca normal */}
         <rect
           className="pixel-dog__mouth-normal"
           x="83"
@@ -77,7 +68,6 @@ function PixelDog() {
           fill="#68391f"
         />
 
-        {/* Sorriso */}
         <path
           className="pixel-dog__smile"
           d="M81 22V24H83V25H86V24H88V22"
@@ -86,7 +76,6 @@ function PixelDog() {
           strokeWidth="1.5"
         />
 
-        {/* Bochecha */}
         <rect
           className="pixel-dog__blush"
           x="78"
@@ -96,17 +85,14 @@ function PixelDog() {
           fill="#e39b9d"
         />
 
-        {/* Orelha caída */}
         <rect x="68" y="11" width="8" height="18" fill="#713b23" />
         <rect x="69" y="28" width="6" height="4" fill="#713b23" />
         <rect x="69" y="13" width="2" height="13" fill="#874923" />
 
-        {/* Coleira */}
         <rect x="65" y="29" width="12" height="4" fill="#bd749d" />
         <rect x="73" y="32" width="3" height="4" fill="#f4d493" />
       </g>
 
-      {/* Patas da frente */}
       <g className="pixel-dog__legs-front" fill="#b96c35">
         <rect x="19" y="33" width="6" height="9" />
         <rect x="19" y="40" width="9" height="3" />
@@ -134,12 +120,15 @@ function PixelHeart({ index }) {
   );
 }
 
-export default function WalkingDog({ headerRef, calendarRef }) {
+export default function WalkingDog({
+  headerRef,
+  calendarRef,
+  hidden,
+}) {
   const dogRef = useRef(null);
   const happyUntilRef = useRef(0);
   const reactionTimerRef = useRef(null);
 
-  const [hidden, setHidden] = useState(false);
   const [happy, setHappy] = useState(false);
   const [reactionId, setReactionId] = useState(0);
 
@@ -155,14 +144,6 @@ export default function WalkingDog({ headerRef, calendarRef }) {
       setHappy(false);
       happyUntilRef.current = 0;
     }, 2400);
-  }
-
-  function toggleDog() {
-    window.clearTimeout(reactionTimerRef.current);
-
-    happyUntilRef.current = 0;
-    setHappy(false);
-    setHidden((previous) => !previous);
   }
 
   useEffect(() => {
@@ -272,8 +253,6 @@ export default function WalkingDog({ headerRef, calendarRef }) {
 
       const scene = getScene();
 
-      // Mantém o cão fora das zonas proibidas,
-      // mesmo depois de fazer scroll ou mudar o tamanho da janela.
       if (!placed || !isFree(position.x, position.y, scene)) {
         const freePosition = findFreePosition(scene);
 
@@ -295,8 +274,6 @@ export default function WalkingDog({ headerRef, calendarRef }) {
 
       const isHappy = time < happyUntilRef.current;
 
-      // Terminada a festinha, volta a andar
-      // sem ficar preso numa pausa anterior.
       if (wasHappy && !isHappy) {
         pauseUntil = 0;
         nextTurn = time + 1800;
@@ -304,7 +281,6 @@ export default function WalkingDog({ headerRef, calendarRef }) {
 
       wasHappy = isHappy;
 
-      // O foco do botão já não impede a caminhada.
       if (
         motionPreference.matches ||
         isHappy ||
@@ -327,7 +303,6 @@ export default function WalkingDog({ headerRef, calendarRef }) {
 
       let moved = false;
 
-      // Procura outra direção ao encontrar um obstáculo.
       for (let attempt = 0; attempt < 12; attempt += 1) {
         const nextX = position.x + Math.cos(angle) * step;
         const nextY = position.y + Math.sin(angle) * step;
@@ -351,7 +326,6 @@ export default function WalkingDog({ headerRef, calendarRef }) {
 
       dog.dataset.walking = moved ? "true" : "false";
 
-      // Pequenas pausas ocasionais durante o passeio.
       if (moved && Math.random() < delta * 0.12) {
         pauseUntil = time + 700 + Math.random() * 1400;
       }
@@ -369,15 +343,6 @@ export default function WalkingDog({ headerRef, calendarRef }) {
 
   return (
     <div className="dog-companion">
-      <button
-        type="button"
-        className="dog-companion__toggle"
-        onClick={toggleDog}
-        aria-pressed={hidden}
-      >
-        {hidden ? "Mostrar salsicha" : "Esconder salsicha"}
-      </button>
-
       {!hidden && (
         <button
           ref={dogRef}

@@ -1,0 +1,151 @@
+.day08 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.day08__intro {
+  margin: 0;
+
+  color: #7a5568;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* Escolha de dificuldade */
+
+.day08__levels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.day08__level {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  min-width: 130px;
+  padding: 20px 24px;
+
+  border: 1px solid rgba(214, 130, 170, 0.35);
+  border-radius: 20px;
+
+  background: #fff7fb;
+
+  box-shadow: 0 10px 24px rgba(60, 30, 70, 0.12);
+
+  cursor: pointer;
+
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.day08__level:hover {
+  transform: translateY(-3px);
+  border-color: #d682aa;
+}
+
+.day08__level:focus-visible {
+  outline: 2px solid #d682aa;
+  outline-offset: 3px;
+}
+
+.day08__level-label {
+  color: #5d3a52;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.day08__level-detail {
+  color: #b06a8d;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+/* Tabuleiro */
+
+.day08__board {
+  display: grid;
+  gap: 3px;
+
+  width: min(100%, 340px);
+  aspect-ratio: 1;
+
+  padding: 6px;
+
+  border-radius: 18px;
+
+  background: #fff7fb;
+
+  box-shadow: 0 14px 34px rgba(60, 30, 70, 0.15);
+}
+
+.day08__tile {
+  padding: 0;
+
+  border: none;
+  border-radius: 8px;
+
+  background-color: rgba(214, 130, 170, 0.1);
+  background-repeat: no-repeat;
+
+  cursor: pointer;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.day08__tile--empty {
+  background: transparent;
+  cursor: default;
+}
+
+.day08__tile--movable {
+  box-shadow: inset 0 0 0 2px rgba(214, 130, 170, 0.6);
+}
+
+.day08__info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  color: #7a5568;
+  font-size: 0.9rem;
+}
+
+.day08__restart {
+  padding: 10px 20px;
+
+  border: 1px solid rgba(214, 130, 170, 0.4);
+  border-radius: 999px;
+
+  color: #b06a8d;
+  background: transparent;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.day08__restart:focus-visible {
+  outline: 2px solid #d682aa;
+  outline-offset: 3px;
+}
+
+.day08__win {
+  margin: 0;
+
+  color: #5d3a52;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  text-align: center;
+}

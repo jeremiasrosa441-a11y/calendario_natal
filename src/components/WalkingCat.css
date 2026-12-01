@@ -1,0 +1,242 @@
+.cat-companion__pet {
+  --cat-facing: -1;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  z-index: 20;
+
+  display: block;
+
+  width: 120px;
+  height: 60px;
+  margin: 0;
+  padding: 0;
+
+  visibility: hidden;
+  overflow: visible;
+
+  appearance: none;
+  border: none;
+  border-radius: 12px;
+
+  background: transparent;
+
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+
+  will-change: transform;
+}
+
+.cat-companion__pet:focus-visible {
+  outline: 2px dashed #f5d3e5;
+  outline-offset: 4px;
+}
+
+.cat-companion__direction {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  transform: scaleX(var(--cat-facing));
+}
+
+.pixel-cat {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+
+  filter: drop-shadow(0 3px 2px rgba(23, 10, 30, 0.15));
+}
+
+/* Expressões */
+
+.pixel-cat__eyes-closed,
+.pixel-cat__smile,
+.pixel-cat__blush {
+  display: none;
+}
+
+.cat-companion__pet[data-happy="true"] .pixel-cat__eyes-open,
+.cat-companion__pet[data-happy="true"] .pixel-cat__mouth-normal {
+  display: none;
+}
+
+.cat-companion__pet[data-happy="true"] .pixel-cat__eyes-closed,
+.cat-companion__pet[data-happy="true"] .pixel-cat__smile,
+.cat-companion__pet[data-happy="true"] .pixel-cat__blush {
+  display: inline;
+}
+
+/* Caminhada */
+
+.cat-companion__pet[data-walking="true"] .pixel-cat__body {
+  animation: pixel-cat-bounce 360ms steps(2, end) infinite;
+}
+
+.cat-companion__pet[data-walking="true"] .pixel-cat__legs-front {
+  animation: pixel-cat-step-front 360ms steps(2, end) infinite;
+}
+
+.cat-companion__pet[data-walking="true"] .pixel-cat__legs-back {
+  animation: pixel-cat-step-back 360ms steps(2, end) infinite;
+}
+
+.pixel-cat__tail {
+  transform-box: fill-box;
+  transform-origin: right bottom;
+}
+
+.cat-companion__pet[data-walking="true"] .pixel-cat__tail {
+  animation: pixel-cat-tail 900ms steps(3, end) infinite;
+}
+
+.cat-companion__pet[data-happy="true"] .pixel-cat__tail {
+  animation: pixel-cat-tail 450ms steps(2, end) infinite;
+}
+
+/* Corações */
+
+.cat-companion__hearts {
+  position: absolute;
+  inset: 0;
+
+  pointer-events: none;
+}
+
+.cat-heart {
+  position: absolute;
+  top: 6px;
+
+  width: 15px;
+  height: 15px;
+
+  color: #f1a8cb;
+  opacity: 0;
+
+  filter: drop-shadow(0 2px 1px rgba(56, 35, 70, 0.15));
+
+  animation: cat-heart-float 1800ms ease-out forwards;
+}
+
+.cat-heart--1 {
+  --heart-drift: -18px;
+
+  left: 28%;
+}
+
+.cat-heart--2 {
+  --heart-drift: 2px;
+
+  left: 49%;
+
+  width: 19px;
+  height: 19px;
+
+  color: #ffd1e4;
+
+  animation-delay: 180ms;
+}
+
+.cat-heart--3 {
+  --heart-drift: 20px;
+
+  left: 68%;
+
+  color: #e5a2d6;
+
+  animation-delay: 360ms;
+}
+
+/* Animações */
+
+@keyframes pixel-cat-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes pixel-cat-step-front {
+  0%,
+  100% {
+    transform: translateX(-2px);
+  }
+
+  50% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes pixel-cat-step-back {
+  0%,
+  100% {
+    transform: translateX(2px);
+  }
+
+  50% {
+    transform: translateX(-2px);
+  }
+}
+
+@keyframes pixel-cat-tail {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+
+  50% {
+    transform: rotate(9deg);
+  }
+}
+
+@keyframes cat-heart-float {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate(var(--heart-drift), -65px)
+      scale(1.15);
+  }
+}
+
+@media (max-width: 600px) {
+  .cat-companion__pet {
+    width: 90px;
+    height: 45px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-companion__pet .pixel-cat * {
+    animation: none !important;
+  }
+
+  .cat-heart {
+    animation: none;
+    opacity: 1;
+  }
+}

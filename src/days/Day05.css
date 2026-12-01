@@ -1,0 +1,322 @@
+.day05 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.day05__story {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: min(100%, 320px);
+  aspect-ratio: 9 / 14;
+  overflow: hidden;
+
+  border-radius: 26px;
+
+  color: #5d3a52;
+
+  box-shadow: 0 16px 38px rgba(60, 30, 70, 0.18);
+}
+
+/* Fundo branco com corações */
+
+.day05__story--0 {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(214, 130, 170, 0.25), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(214, 130, 170, 0.2), transparent 40%),
+    #fff7fb;
+}
+
+.day05__story--1 {
+  background:
+    radial-gradient(circle at 70% 15%, rgba(240, 170, 200, 0.3), transparent 40%),
+    radial-gradient(circle at 25% 80%, rgba(240, 170, 200, 0.25), transparent 40%),
+    #fff7fb;
+}
+
+.day05__story--2 {
+  background:
+    radial-gradient(circle at 30% 30%, rgba(200, 150, 220, 0.25), transparent 40%),
+    radial-gradient(circle at 75% 75%, rgba(200, 150, 220, 0.2), transparent 40%),
+    #fff7fb;
+}
+
+.day05__story--3 {
+  background:
+    radial-gradient(circle at 60% 20%, rgba(230, 160, 190, 0.3), transparent 40%),
+    radial-gradient(circle at 20% 70%, rgba(230, 160, 190, 0.25), transparent 40%),
+    #fff7fb;
+}
+
+/* Corações decorativos */
+
+.day05__story::before,
+.day05__story::after {
+  content: "♥";
+
+  position: absolute;
+
+  color: rgba(214, 130, 170, 0.18);
+
+  font-size: 120px;
+  line-height: 1;
+
+  pointer-events: none;
+}
+
+.day05__story::before {
+  top: -20px;
+  left: -20px;
+}
+
+.day05__story::after {
+  bottom: -30px;
+  right: -20px;
+
+  font-size: 160px;
+}
+
+.day05__progress {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  gap: 5px;
+
+  padding: 16px 16px 0;
+}
+
+.day05__bar {
+  flex: 1;
+
+  height: 3px;
+
+  border-radius: 3px;
+
+  background: rgba(93, 58, 82, 0.15);
+}
+
+.day05__bar--done {
+  background: #d682aa;
+}
+
+.day05__slide {
+  position: relative;
+  z-index: 2;
+
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  padding: 24px 28px 32px;
+
+  text-align: center;
+
+  pointer-events: none;
+
+  animation: day05-in 450ms ease-out;
+}
+
+.day05__label {
+  margin: 0;
+
+  color: #b06a8d;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.day05__title {
+  margin: 0;
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 2.4rem;
+  font-weight: 600;
+  line-height: 1.1;
+
+  color: #5d3a52;
+}
+
+.day05__value {
+  margin: 0;
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(3.2rem, 14vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1;
+  overflow-wrap: anywhere;
+
+  color: #5d3a52;
+}
+
+.day05__text {
+  margin: 0;
+
+  color: #7a5568;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.day05__quote {
+  margin: 0;
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.5rem;
+  font-style: italic;
+  line-height: 1.45;
+
+  color: #5d3a52;
+}
+
+.day05__list {
+  display: grid;
+  gap: 12px;
+
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+  text-align: left;
+}
+
+.day05__list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 11px 14px;
+
+  border-radius: 14px;
+
+  background: rgba(255, 255, 255, 0.85);
+
+  box-shadow: 0 4px 12px rgba(93, 58, 82, 0.08);
+
+  color: #5d3a52;
+  font-size: 0.95rem;
+}
+
+.day05__list span {
+  display: grid;
+  place-items: center;
+
+  flex: 0 0 auto;
+
+  width: 26px;
+  height: 26px;
+
+  border-radius: 50%;
+
+  color: #fff;
+  background: #d682aa;
+
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Zonas de toque (esquerda e direita) */
+
+.day05__tap {
+  position: absolute;
+  top: 28px;
+  bottom: 0;
+
+  z-index: 3;
+
+  padding: 0;
+
+  border: none;
+
+  background: transparent;
+
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.day05__tap--prev {
+  left: 0;
+  width: 35%;
+}
+
+.day05__tap--next {
+  right: 0;
+  width: 65%;
+}
+
+.day05__tap:disabled {
+  cursor: default;
+}
+
+.day05__tap:focus-visible {
+  outline: 2px solid #d682aa;
+  outline-offset: -4px;
+}
+
+/* Controlos por baixo */
+
+.day05__controls {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  color: #7a5568;
+  font-size: 0.85rem;
+}
+
+.day05__controls button {
+  display: grid;
+  place-items: center;
+
+  width: 38px;
+  height: 38px;
+  padding: 0;
+
+  border: 1px solid rgba(214, 130, 170, 0.3);
+  border-radius: 50%;
+
+  color: #b06a8d;
+  background: rgba(255, 255, 255, 0.8);
+
+  font-size: 1.3rem;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+.day05__controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.day05__controls button:focus-visible {
+  outline: 2px solid #d682aa;
+  outline-offset: 3px;
+}
+
+@keyframes day05-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day05__slide {
+    animation: none;
+  }
+}

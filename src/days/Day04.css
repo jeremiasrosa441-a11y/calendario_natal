@@ -1,0 +1,68 @@
+.day04__intro {
+  margin: 0 0 26px;
+
+  color: #796780;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.day04__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 28px;
+}
+
+.day04__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+
+  margin: 0;
+}
+
+.day04__phone {
+  padding: 7px;
+
+  border-radius: 34px;
+
+  background: #2a1736;
+
+  box-shadow: 0 14px 34px rgba(60, 30, 70, 0.3);
+}
+
+.day04__image {
+  display: block;
+
+  width: min(200px, 60vw);
+  height: auto;
+
+  border-radius: 27px;
+}
+
+.day04__download {
+  padding: 11px 24px;
+
+  border-radius: 999px;
+
+  color: #fff1d9;
+  background: #944e70;
+
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+
+  box-shadow: 0 8px 18px rgba(148, 78, 112, 0.3);
+
+  transition: background 180ms ease;
+}
+
+.day04__download:hover {
+  background: #7d3f5d;
+}
+
+.day04__download:focus-visible {
+  outline: 2px solid #80506e;
+  outline-offset: 3px;
+}

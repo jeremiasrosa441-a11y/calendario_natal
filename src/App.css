@@ -4,7 +4,7 @@
 
 .christmas-page {
   min-height: 100vh;
-  padding: 64px 24px 30px;
+  padding: 64px 24px 150px;
 
   background-color: #382346;
   background-image:
@@ -336,7 +336,7 @@
 }
 
 /* =========================================
-   PRESENTES: FITAS
+   PRESENTES
    ========================================= */
 
 .gift-decoration {
@@ -371,10 +371,6 @@
 
   height: 19px;
 }
-
-/* =========================================
-   PRESENTES: LAÇO
-   ========================================= */
 
 .gift-bow {
   position: absolute;
@@ -430,8 +426,6 @@
   box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.14);
 }
 
-/* Etiqueta com o número da prenda */
-
 .calendar-day--gift .calendar-day__number {
   display: grid;
   place-items: center;
@@ -451,8 +445,6 @@
   box-shadow: 0 3px 8px rgba(46, 23, 52, 0.13);
 }
 
-/* Ajuste das etiquetas nas prendas altas */
-
 .calendar-day--gift:is(
   [style*="day16"],
   [style*="day20"],
@@ -460,8 +452,6 @@
 ) .calendar-day__number {
   margin-top: 66px;
 }
-
-/* Dia de Natal */
 
 .calendar-day[style*="day25"] .calendar-day__number {
   font-size: clamp(4rem, 7vw, 6rem);
@@ -482,7 +472,43 @@
 }
 
 /* =========================================
-   MODAL: JANELA E FUNDO
+   BOTÃO DOS ANIMAIS
+   ========================================= */
+
+.pets-toggle {
+  position: fixed;
+  right: 16px;
+  bottom: 14px;
+
+  z-index: 21;
+
+  padding: 9px 13px;
+
+  border: 1px solid rgba(255, 242, 221, 0.22);
+  border-radius: 999px;
+
+  color: #f5eacf;
+  background: rgba(56, 35, 70, 0.92);
+
+  font: inherit;
+  font-size: 0.7rem;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 14px rgba(19, 8, 28, 0.15);
+}
+
+.pets-toggle:hover {
+  background: #503457;
+}
+
+.pets-toggle:focus-visible {
+  outline: 2px solid #fff1d9;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   MODAL
    ========================================= */
 
 .day-modal {
@@ -541,10 +567,6 @@
     100% 100%;
 }
 
-/* =========================================
-   MODAL: BOTÃO DE FECHAR
-   ========================================= */
-
 .day-modal__close {
   position: absolute;
   top: 15px;
@@ -580,10 +602,6 @@
   outline: 2px solid #80506e;
   outline-offset: 3px;
 }
-
-/* =========================================
-   MODAL: CONTEÚDO
-   ========================================= */
 
 .day-modal__eyebrow {
   margin: 0 0 26px;
@@ -681,10 +699,6 @@
   font-style: italic;
 }
 
-/* =========================================
-   ANIMAÇÃO DO MODAL
-   ========================================= */
-
 @keyframes modal-appear {
   from {
     opacity: 0;
@@ -703,7 +717,7 @@
 
 @media (max-width: 760px) {
   .christmas-page {
-    padding: 42px 16px 24px;
+    padding: 42px 16px 150px;
   }
 
   .calendar-panel {
@@ -732,11 +746,6 @@
     grid-auto-rows: 130px;
     gap: 10px;
   }
-
-  /*
-   Anula as áreas definidas no style do componente.
-   Os dias ficam por ordem, em duas colunas.
-  */
 
   .calendar-grid > .calendar-day {
     grid-area: auto !important;
@@ -773,15 +782,19 @@
   .day-modal__card {
     padding: 58px 24px 30px;
   }
-}
 
-/* =========================================
-   TELEMÓVEIS MAIS PEQUENOS
-   ========================================= */
+  .pets-toggle {
+    right: 10px;
+    bottom: 10px;
+
+    padding: 8px 11px;
+    font-size: 0.65rem;
+  }
+}
 
 @media (max-width: 480px) {
   .christmas-page {
-    padding: 34px 12px 22px;
+    padding: 34px 12px 150px;
   }
 
   .calendar-header {
@@ -842,6 +855,61 @@
   }
 
   .day-modal[open] {
+    animation: none;
+  }
+}
+/* Janela maior para jogos e conteúdos largos */
+
+.day-modal--wide {
+  width: min(860px, calc(100% - 32px));
+}
+
+.day-modal__content {
+  text-align: center;
+}
+.calendar-day--locked {
+  cursor: not-allowed;
+  filter: saturate(0.55) brightness(0.85);
+}
+
+.calendar-day__lock {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+
+  z-index: 5;
+
+  font-size: 0.9rem;
+  line-height: 1;
+
+  pointer-events: none;
+}
+
+.calendar-day--shake {
+  animation: calendar-day-shake 0.45s ease;
+}
+
+@keyframes calendar-day-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calendar-day--shake {
     animation: none;
   }
 }
