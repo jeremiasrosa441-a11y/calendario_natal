@@ -11,6 +11,8 @@ import Day10 from "./Day10";
 import Day11 from "./Day11";
 import Day12 from "./Day12";
 import Day13 from "./Day13";
+import Day14 from "./Day14";
+import Day15 from "./Day15";
 
 export const days = {
   1: { title: "Contrato", Content: Day01 },
@@ -26,8 +28,8 @@ export const days = {
   11: { title: "Verdadeiro ou falso", Content: Day11 },
   12: { title: "O céu daquele dia", Content: Day12 },
   13: { title: "Livros para ti", Content: Day13 },
-  14: { title: "Vale digital" },
-  15: { title: "Certificado oficial" },
+  14: { title: "Vales", Content: Day14 },
+  15: { title: "Certificado", Content: Day15 },
   16: { title: "Um desenho teu" },
   17: { title: "O teu ranking" },
   18: { title: "Mensagem de voz" },

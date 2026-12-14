@@ -1,0 +1,160 @@
+.day15 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+
+  width: 100%;
+}
+
+.day15__cert {
+  width: 100%;
+  max-width: 380px;
+  padding: 10px;
+
+  background: #fffaf0;
+
+  border: 3px solid #b89b6a;
+  border-radius: 4px;
+
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.day15__frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 22px 16px 20px;
+
+  color: #3a2f2a;
+
+  border: 1px solid #b89b6a;
+
+  font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  text-align: center;
+}
+
+.day15__eyebrow {
+  margin: 0 0 6px;
+
+  color: #b89b6a;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.day15__title {
+  margin: 0 0 14px;
+
+  color: #7a1c3c;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.day15__awarded {
+  margin: 0;
+
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.day15__name {
+  margin: 2px 0 0;
+
+  color: #c0476f;
+  font-size: 2.8rem;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.day15__divider {
+  margin: 8px 0 10px;
+
+  color: #c0476f;
+  font-size: 1rem;
+}
+
+.day15__body {
+  margin: 0;
+
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.day15__seal {
+  display: grid;
+  place-items: center;
+  align-content: center;
+
+  width: 76px;
+  height: 76px;
+  margin: 18px 0 14px;
+
+  color: #fffaf0;
+  background: #c0476f;
+
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 4px #c0476f, inset 0 0 0 6px #fffaf0;
+}
+
+.day15__seal-heart {
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.day15__seal-text {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.day15__signatures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+
+  width: 100%;
+}
+
+.day15__signature {
+  display: grid;
+  gap: 4px;
+
+  padding-top: 6px;
+
+  border-top: 1px solid #3a2f2a;
+}
+
+.day15__signature-value {
+  color: #7a1c3c;
+  font-size: 0.95rem;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.day15__signature-label {
+  font-size: 0.7rem;
+}
+
+.day15__button {
+  padding: 12px 24px;
+
+  color: #fff;
+  background: #c0476f;
+
+  border: 0;
+  border-radius: 999px;
+
+  font-size: 1rem;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.day15__button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
