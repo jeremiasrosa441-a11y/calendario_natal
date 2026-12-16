@@ -8,7 +8,7 @@ const STORAGE_KEY = "natal-day17-solved";
 const KEY = 9; // número de casas que cada letra foi empurrada (1 a 25)
 
 const MESSAGE =
-  "Se estás a ler isto, é porque descobriste o código, tal como descobriste o caminho até ao meu coração. Amo-te, Sónia. mais dp que ontem e menos do que amanha.";
+  "Se estás a ler isto, é porque descobriste o código, tal como descobriste o caminho até ao meu coração. Amo-te, Sónia. mais do que ontem e menos do que amanha.";
 
 const HINTS = [
   "Cada letra foi empurrada algumas casas no alfabeto. Roda o seletor até a mensagem fazer sentido.",
@@ -89,27 +89,13 @@ export default function Day17() {
 
       <section className="day17__decoder">
         <div className="day17__control">
-          <button
-            type="button"
-            className="day17__step"
-            onClick={() => updateValue(value - 1)}
-            aria-label="Diminuir chave"
-          >
-            −
-          </button>
+          
 
           <div className="day17__value" aria-label={`Chave ${value}`}>
             {value}
           </div>
 
-          <button
-            type="button"
-            className="day17__step"
-            onClick={() => updateValue(value + 1)}
-            aria-label="Aumentar chave"
-          >
-            +
-          </button>
+          
         </div>
 
         <input
