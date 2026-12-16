@@ -1,0 +1,193 @@
+.day16 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+
+  width: 100%;
+}
+
+.day16__intro {
+  margin: 0;
+
+  color: #7a5568;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* Linha do tempo */
+
+.day16__timeline {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  width: 100%;
+  max-width: 340px;
+}
+
+.day16__line,
+.day16__progress {
+  position: absolute;
+  top: 27px;
+  left: 16.66%;
+
+  height: 4px;
+
+  border-radius: 2px;
+}
+
+.day16__line {
+  width: 66.66%;
+
+  background: rgba(192, 71, 111, 0.25);
+}
+
+.day16__progress {
+  background: #c0476f;
+
+  max-width: 66.66%;
+
+  transition: width 0.5s ease;
+}
+
+.day16__stop {
+  position: relative;
+
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+
+  padding: 0;
+
+  color: #7a5568;
+  background: none;
+
+  border: 0;
+
+  font-family: inherit;
+
+  cursor: pointer;
+}
+
+.day16__dot {
+  display: grid;
+  place-items: center;
+
+  width: 56px;
+  height: 56px;
+
+  background: #fffaf0;
+
+  border: 3px solid rgba(192, 71, 111, 0.35);
+  border-radius: 50%;
+
+  font-size: 1.4rem;
+
+  transition: transform 0.3s ease, border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.day16__stop--passed .day16__dot {
+  border-color: #c0476f;
+}
+
+.day16__stop--active .day16__dot {
+  border-color: #c0476f;
+  box-shadow: 0 0 0 5px rgba(192, 71, 111, 0.2);
+
+  transform: scale(1.12);
+}
+
+.day16__stop:focus-visible .day16__dot {
+  outline: 3px solid #c0476f;
+  outline-offset: 3px;
+}
+
+.day16__stop-years {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.day16__stop-year {
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+/* Cartão */
+
+.day16__card {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+
+  width: 100%;
+  max-width: 340px;
+  padding: 24px 20px;
+
+  color: #3a2f2a;
+  background: #fffaf0;
+
+  border: 2px solid #b89b6a;
+  border-radius: 10px;
+
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+
+  font-family: "Cormorant Garamond", Georgia, serif;
+  text-align: center;
+
+  animation: day16-card-in 0.5s ease both;
+}
+
+.day16__card-emoji {
+  font-size: 2.6rem;
+  line-height: 1;
+}
+
+.day16__card-title {
+  margin: 4px 0 0;
+
+  color: #7a1c3c;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.day16__card-year {
+  margin: 0;
+
+  color: #b89b6a;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.day16__card-text {
+  margin: 8px 0 0;
+
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+@keyframes day16-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .day16__card {
+    animation: none;
+  }
+
+  .day16__progress,
+  .day16__dot {
+    transition: none;
+  }
+}
